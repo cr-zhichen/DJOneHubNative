@@ -28,6 +28,7 @@ final class SMSStore: ObservableObject {
     }
 
     private static let enabledKey = "smsNotificationsEnabled"
+    private static let seenLimit = 2000
     private static let seenKey = "smsSeenIDs"
     private static let seenSeededKey = "smsSeenIDsSeeded"
 
@@ -140,7 +141,8 @@ final class SMSStore: ObservableObject {
     }
 
     private func handleNewMessages(_ list: [SMSItem]) async {
-        let incoming = list.filter { !$0.isOutgoing }
+        // 接口按时间倒序返回。只比较可保留的最近记录，避免长归档反复挤出已通知的 ID。
+        let incoming = list.filter { !$0.isOutgoing }.prefix(Self.seenLimit)
         let currentIDs = Set(incoming.map(\.id))
         let newOnes = didSeed ? incoming.filter { !seenIDs.contains($0.id) } : []
         markSeen(currentIDs)
@@ -150,6 +152,8 @@ final class SMSStore: ObservableObject {
             return
         }
         guard !newOnes.isEmpty else { return }
+        // 手机推送与本机通知权限、前台阅读状态相互独立。
+        BarkPush.shared.receive(newOnes)
         let isVisible = viewingSMS && NSApp.isActive
         attentionStore.recordIncomingSMS(count: newOnes.count, isVisible: isVisible)
         // 正在短信页查看时无需再弹通知（App 在前台）
@@ -162,18 +166,12 @@ final class SMSStore: ObservableObject {
     }
 
     private func markSeen(_ ids: Set<String>) {
-        for id in ids where !seenIDs.contains(id) {
-            seenIDs.insert(id)
-            seenOrder.append(id)
-        }
-        // 只保留最近 2000 条记录，避免无限增长
-        if seenOrder.count > 2000 {
-            let overflow = seenOrder.count - 2000
-            for id in seenOrder.prefix(overflow) {
-                seenIDs.remove(id)
-            }
-            seenOrder.removeFirst(overflow)
-        }
+        guard !ids.isSubset(of: seenIDs) else { return }
+        // 优先淘汰已经离开当前窗口的 ID，避免遍历 Set 的随机顺序淘汰仍在列表里的短信。
+        let remaining = Self.seenLimit - ids.count
+        let older = seenOrder.filter { !ids.contains($0) }.suffix(remaining)
+        seenOrder = Array(older) + ids
+        seenIDs = Set(seenOrder)
         UserDefaults.standard.set(Array(seenOrder), forKey: Self.seenKey)
     }
 
