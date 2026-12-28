@@ -30,9 +30,11 @@
 		99224F4A92EAC2935F0AFECD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4A0F2EAECE7CE7153C43A13C /* Assets.xcassets */; };
 		A122D9632A78D37E4E440DBE /* Ringtone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B63FD8D7D1B1D51D06D23BD /* Ringtone.swift */; };
 		C54A1D5773A5E4D223CB08B0 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC11388FA67B835A55D6B961 /* HomeView.swift */; };
+		B54A1D5773A5E4D223CB08B0 /* BarkSettingsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC11388FA67B835A55D6B961 /* BarkSettingsRow.swift */; };
 		C65DAD302F467303D58CE553 /* DashboardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E66119EDEC7816A5F417986 /* DashboardStore.swift */; };
 		C856F18A2C9A8B48080E46E6 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84FC7D3D21A21CC374D0541 /* Models.swift */; };
 		CCDD69D5E523420BC2C5E3EE /* SMSStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5FE558AD4FEF1919375198D /* SMSStore.swift */; };
+		BCDD69D5E523420BC2C5E3EE /* BarkPush.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5FE558AD4FEF1919375198D /* BarkPush.swift */; };
 		D17A5BEAA6B91E0CF4345CB7 /* AutoLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0C9E1750A28B9B4C02C072B /* AutoLaunch.swift */; };
 		D3238E4E67EDAA6BCCA830B5 /* RoutingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A480439FB5558538B8B6E0 /* RoutingStore.swift */; };
 		D95B716A9424825AF2E9CEB8 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2AA62D9556A49059333C15 /* AboutView.swift */; };
@@ -66,10 +68,12 @@
 		C1A480439FB5558538B8B6E0 /* RoutingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutingStore.swift; sourceTree = "<group>"; };
 		C425E69F6A5C567C97D76733 /* BackendProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendProcess.swift; sourceTree = "<group>"; };
 		C5FE558AD4FEF1919375198D /* SMSStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMSStore.swift; sourceTree = "<group>"; };
+		B5FE558AD4FEF1919375198D /* BarkPush.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkPush.swift; sourceTree = "<group>"; };
 		C84FC7D3D21A21CC374D0541 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		C8D12A59DEC449800F89AD9B /* AttentionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttentionStore.swift; sourceTree = "<group>"; };
 		DB45AD6AB93DBA1F357E5695 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		DC11388FA67B835A55D6B961 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		BC11388FA67B835A55D6B961 /* BarkSettingsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkSettingsRow.swift; sourceTree = "<group>"; };
 		E6A07D7E5C03CF4CC05E28A3 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		EA0FD79E2C7A94E21F41399C /* CallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallView.swift; sourceTree = "<group>"; };
 		EF323F316D84B16D3F424AA1 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
@@ -127,6 +131,7 @@
 				AA4E2ADFBEE34D33B207BBA4 /* RoutingModels.swift */,
 				C1A480439FB5558538B8B6E0 /* RoutingStore.swift */,
 				C5FE558AD4FEF1919375198D /* SMSStore.swift */,
+				B5FE558AD4FEF1919375198D /* BarkPush.swift */,
 				8F658F8040ABB05665E2861A /* UnixSocketURLProtocol.swift */,
 				E6A07D7E5C03CF4CC05E28A3 /* UpdateChecker.swift */,
 				CA27A747353F02B60264B190 /* Views */,
@@ -161,6 +166,7 @@
 				FCF20520A20CFDC1ACF07AF4 /* DiagnosticsView.swift */,
 				2726B5DD5C2CB2DB372DDF46 /* ESIMView.swift */,
 				DC11388FA67B835A55D6B961 /* HomeView.swift */,
+				BC11388FA67B835A55D6B961 /* BarkSettingsRow.swift */,
 				1FE8CEA7FD366A18D63D79BB /* SMSView.swift */,
 				BBEB127E5FB81A8F005E5AD4 /* TrafficRoutingView.swift */,
 			);
@@ -295,6 +301,7 @@
 				940297E0B42B99F40BD46819 /* ESIMStore.swift in Sources */,
 				60159F5217ABF610D1D9B6B9 /* ESIMView.swift in Sources */,
 				C54A1D5773A5E4D223CB08B0 /* HomeView.swift in Sources */,
+				B54A1D5773A5E4D223CB08B0 /* BarkSettingsRow.swift in Sources */,
 				19688E1CE9B8EC8D2F96AC37 /* IncomingCallCard.swift in Sources */,
 				0E85818D4C6D39944E1FF21C /* LocalBackendAuthentication.swift in Sources */,
 				C856F18A2C9A8B48080E46E6 /* Models.swift in Sources */,
@@ -302,6 +309,7 @@
 				3F6C769CD04308BE9CA17D4E /* RoutingModels.swift in Sources */,
 				D3238E4E67EDAA6BCCA830B5 /* RoutingStore.swift in Sources */,
 				CCDD69D5E523420BC2C5E3EE /* SMSStore.swift in Sources */,
+				BCDD69D5E523420BC2C5E3EE /* BarkPush.swift in Sources */,
 				7132C6870A22C6E7C3CD0A9D /* SMSView.swift in Sources */,
 				32737C7137357EA4DB902286 /* TrafficRoutingView.swift in Sources */,
 				E7EBC99E07FAFF36998EB28F /* UnixSocketURLProtocol.swift in Sources */,
